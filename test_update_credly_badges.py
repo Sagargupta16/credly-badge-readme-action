@@ -58,6 +58,16 @@ def test_badge_to_html_sizes_and_escapes():
     assert "<Pro>" not in tag
 
 
+def test_badge_to_html_keeps_a_badge_on_one_line():
+    badge = make_badge("AI\r\n\n[x](https://e.example)") | {"link": "https://a\nb"}
+
+    tag = mod.badge_to_html(badge, size=100)
+
+    assert "\n" not in tag
+    assert "\r" not in tag
+    assert 'title="AI [x](https://e.example)"' in tag
+
+
 def test_generate_section_skips_empty_categories():
     knowledge = make_badge("Cloud Practitioner Essentials", badge_id="k-1")
 

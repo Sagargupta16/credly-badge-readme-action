@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.1] - 2027-01-01
+
+### Fixed
+
+- A line break in a badge name or link from Credly is now written as a space, so the text stays inside its HTML attribute in the README section.
+- The log line for a skipped Other badge keeps the badge name on that line.
+- README section and card output for badges without line breaks is unchanged.
+
 ## [1.6.0] - 2026-11-14
 
 ### Added
