@@ -147,9 +147,9 @@ def fetch_other_badges(username: str) -> list[dict]:
         image_url = ext.get("image_url") or ""
         # the URLs come from the API: only Credly-hosted images, only https links
         if not image_url.startswith(CREDLY_CDN):
-            print(
-                f"Skipping Other badge without a Credly image: {ext.get('badge_name')}"
-            )
+            # one line: the runner reads a line starting with "::" as a command
+            name = " ".join(str(ext.get("badge_name")).split())
+            print(f"Skipping Other badge without a Credly image: {name}")
             continue
         link = ext.get("badge_url") or ""
         if not link.startswith("https://"):
@@ -281,9 +281,11 @@ def badge_to_html(badge, size=BADGE_SIZE):
     # name/image_url come from the Credly API response (untrusted); an
     # unescaped quote or angle bracket would break out of the tag or corrupt
     # the generated README markup.
-    name = html.escape(name)
-    badge_url = html.escape(badge_url)
-    sized_url = html.escape(sized_url)
+    # A line break is replaced too: a blank line ends the tag and the rest renders as Markdown.
+    name, badge_url, sized_url = (
+        re.sub(r"[\r\n]+", " ", html.escape(value))
+        for value in (name, badge_url, sized_url)
+    )
 
     return (
         f'<a href="{badge_url}" title="{name}">'
